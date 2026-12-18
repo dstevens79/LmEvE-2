@@ -1,0 +1,149 @@
+.industry-board {
+  container-type: inline-size;
+}
+
+.industry-tools {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: .625rem;
+
+  & > div { grid-column: 1 / -1; }
+
+  & select {
+    min-width: 0;
+    height: 2.25rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md, .5rem);
+    padding-inline: .625rem;
+    background-color: var(--background);
+    color: var(--foreground);
+    font-size: .875rem;
+  }
+}
+
+.industry-facility {
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: color-mix(in oklab, var(--muted) 50%, var(--background));
+
+  & button { cursor: pointer; }
+  & button:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+}
+
+.facility-heading {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: .875rem;
+  padding: .875rem 1rem;
+  border-radius: var(--radius);
+  text-align: left;
+  background: linear-gradient(100deg, color-mix(in oklab, var(--accent) 9%, transparent), transparent 60%);
+
+  &:hover { background-color: color-mix(in oklab, var(--foreground) 4%, transparent); }
+}
+
+.industry-grid {
+  display: grid;
+  grid-template-columns: minmax(0,1fr);
+  gap: .75rem;
+  padding: .25rem .875rem .875rem;
+}
+
+.industry-job {
+  --activity: #64b5fc;
+  --ink: color-mix(in oklab, var(--activity) 72%, var(--foreground));
+  &[data-activity="3"] { --activity: #bc94ff; }
+  &[data-activity="4"] { --activity: #40d6cc; }
+  &[data-activity="5"] { --activity: #efb056; }
+  &[data-activity="8"] { --activity: #f299c0; }
+
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: .75rem;
+  padding: .95rem;
+  color: var(--card-foreground);
+  background: linear-gradient(125deg, color-mix(in oklab, var(--activity) 7%, transparent), transparent 65%), var(--card);
+  border-radius: calc(var(--radius) * .8);
+  border: 1px solid color-mix(in oklab, var(--activity) 17%, var(--border));
+  box-shadow: 0 3px 8px #00000009;
+
+  & .job-art {
+    width: 3.5rem;
+    height: 3.5rem;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    border-radius: .55rem;
+    border: 1px solid color-mix(in oklab, var(--activity) 26%, transparent);
+    color: var(--ink);
+    overflow: hidden;
+    background-color: color-mix(in oklab, var(--activity) 9%, var(--background));
+    background-image: linear-gradient(#96c3ff0d 1px, transparent 1px), linear-gradient(90deg, #96c3ff0d 1px, transparent 1px);
+    background-size: 9px 9px;
+  }
+
+  & .job-activity {
+    display: flex;
+    align-items: center;
+    gap: .35rem;
+    color: var(--ink);
+    font-size: .65rem;
+    font-weight: 650;
+    letter-spacing: .075em;
+    text-transform: uppercase;
+    & svg { flex-shrink: 0; }
+  }
+
+  & progress {
+    width: 100%;
+    display: block;
+    height: .35rem;
+    appearance: none;
+    border: 0;
+    overflow: hidden;
+    border-radius: 1rem;
+    background: color-mix(in oklab, var(--activity) 15%, var(--card));
+    &::-webkit-progress-bar { background: transparent; }
+    &::-webkit-progress-value { background: var(--activity); border-radius: 1rem; }
+    &::-moz-progress-bar { background: var(--activity); border-radius: 1rem; }
+  }
+
+  & .job-status {
+    --status: #47ca99;
+    &[data-status="active"] { --status: #59b0ff; }
+    &[data-status="paused"] { --status: #ffb548; }
+    &[data-status="cancelled"], &[data-status="reverted"] { --status: #ff796a; }
+    display: inline-flex;
+    align-items: center;
+    gap: .325rem;
+    color: color-mix(in oklab, var(--status) 75%, var(--foreground));
+    font-weight: 550;
+    text-transform: capitalize;
+  }
+}
+
+@container (min-width: 40rem) {
+  .industry-tools {
+    grid-template-columns: minmax(0,1fr) 14rem 9rem;
+    & > div { grid-column: auto; }
+  }
+  .industry-grid { grid-template-columns: repeat(2, minmax(0,1fr)); }
+}
+
+@container (min-width: 58rem) {
+  .industry-grid { grid-template-columns: repeat(3, minmax(0,1fr)); }
+}
+
+.job-row-art {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  overflow: hidden;
+  border-radius: 6px;
+  background: #111923;
+  box-shadow: 0 0 0 1px var(--border);
+}
+.job-row-art img { width: 44px; height: 44px; object-fit: contain; }

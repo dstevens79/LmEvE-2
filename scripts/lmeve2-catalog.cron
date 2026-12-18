@@ -1,0 +1,3 @@
+# Install as /etc/cron.d/lmeve2-catalog. Each job skips unchanged versions.
+17 5 * * * www-data /usr/bin/php /var/www/html/lmeve2/scripts/catalog.php sde
+47 5 * * * www-data /usr/bin/php /var/www/html/lmeve2/scripts/catalog.php icons
